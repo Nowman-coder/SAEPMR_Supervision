@@ -1,0 +1,51 @@
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: flexitrip_neo4j
+    restart: always
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      - NEO4J_PLUGINS=["apoc","graph-data-science"]
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*,gds.*
+      - NEO4J_server_bolt_tls__level=DISABLED
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    networks: [flexitrip-net]
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: flexitrip_api
+    restart: always
+    env_file:
+      - ./.env
+    environment:
+      - PORT=17777
+    ports:
+      - "17777:17777"
+    depends_on: [neo4j]
+    networks: [flexitrip-net]
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: flexitrip_web
+    restart: always
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:17777
+    ports:
+      - "3000:3000"
+    depends_on: [api]
+    networks: [flexitrip-net]
+
+volumes:
+  neo4j_data:
+
+networks:
+  flexitrip-net:
+    driver: bridge

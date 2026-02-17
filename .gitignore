@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+**/build
+**/dist
+**/.env
+**/.env.local
+**/apps/api/neo4j/plugins/graph-data-science.jar
+**/*.log
+.DS_Store

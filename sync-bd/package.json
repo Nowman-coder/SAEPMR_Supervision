@@ -1,0 +1,15 @@
+{
+  "name": "flexitrip-supervision-sync",
+  "version": "1.0.0",
+  "description": "Synchronisation périodique Flexitrip → Supervision",
+  "main": "sync.js",
+  "type": "module",
+  "scripts": {
+    "start": "node sync.js",
+    "dev": "node --watch sync.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.95.3",
+    "dotenv": "^17.2.4"
+  }
+}

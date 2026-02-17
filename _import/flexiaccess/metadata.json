@@ -1,0 +1,7 @@
+{
+  "name": "Flexi Access Platform",
+  "description": "A multimodal travel tracking and check-in platform for PMR and assistance agents.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

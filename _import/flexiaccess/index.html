@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flexi Access Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                DEFAULT: '#2eb378', // Green
+                hover: '#26a368',
+                active: '#1f8c57',
+                light: '#D1FAE5', // For backgrounds
+              },
+              secondary: {
+                DEFAULT: '#5bbcea', // Blue
+                hover: '#4aa5d9',
+                light: '#DBEAFE', // For backgrounds
+              },
+              text: {
+                primary: '#393839',
+                secondary: '#6B7280',
+                disabled: '#9CA3AF',
+                white: '#FFFFFF',
+              },
+              bg: {
+                main: '#FFFFFF',
+                secondary: '#F9FAFB',
+                card: '#FFFFFF',
+                hover: '#F3F4F6',
+              },
+              status: {
+                pending: '#9CA3AF',
+                pendingBg: '#F3F4F6',
+                assigned: '#3B82F6',
+                assignedBg: '#DBEAFE',
+                progress: '#F59E0B',
+                progressBg: '#FEF3C7',
+                completed: '#2eb378',
+                completedBg: '#D1FAE5',
+              },
+              alert: {
+                warning: '#F97316',
+                error: '#EF4444',
+                success: '#2eb378',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Outfit', 'sans-serif'], // Simulating Stem Extra Light
+            },
+            boxShadow: {
+              'sm': '0 1px 3px rgba(0, 0, 0, 0.1)',
+              'md': '0 4px 12px rgba(0, 0, 0, 0.1)',
+              'lg': '0 8px 24px rgba(0, 0, 0, 0.12)',
+              'button': '0 2px 8px rgba(46, 179, 120, 0.2)',
+              'map': '0 4px 12px rgba(91, 188, 234, 0.15)',
+            },
+            borderRadius: {
+              'xl': '12px',
+              '2xl': '16px',
+              '3xl': '20px',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #F9FAFB;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
